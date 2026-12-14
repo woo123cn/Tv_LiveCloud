@@ -233,3 +233,67 @@ def classify(tvg_id: str, display_name: str = ""):
 def channel_key(tvg_id: str) -> str:
     """生成稳定的频道标识（用于客户端记忆上次频道）。"""
     return tvg_id.split("@")[0].split(".")[0].strip()
+
+
+# ---------------------------------------------------------------------------
+# 6) 无 tvg-id 源（如 best-fan/iptv-sources）的名称识别
+# ---------------------------------------------------------------------------
+_NAME_TO_SATELLITE_KEY = {v: k for k, v in SATELLITE_NAMES.items()}
+
+
+def _clean_display_name(name: str) -> str:
+    """去掉 [S]/[F]、[1080]、(1080p) 等标注，只保留频道名。"""
+    n = (name or "").strip()
+    n = re.sub(r"\[(?:S|F)\]", "", n)
+    n = re.sub(r"\[\d{3,4}\]", "", n)
+    n = re.sub(r"\((?:\d{3,4}[pi]?)\)", "", n)
+    n = re.sub(r"\s+", "", n)
+    return n
+
+
+def classify_by_name(name: str, group: str = ""):
+    """
+    当 M3U 条目没有 tvg-id 时，根据显示名与 group-title 识别。
+    返回 (category, cn_name, province, key)，无法识别时 category=None。
+    """
+    clean = _clean_display_name(name)
+    if not clean:
+        return None, "", "", ""
+
+    # 央视：CCTV1 / CCTV-1 / CCTV-2财经 / CCTV4K / CCTV5+
+    m = re.search(r"CCTV[-\s]*(\d+)\s*(K|\+)?", clean, re.I)
+    if m:
+        num, suffix = m.group(1), (m.group(2) or "").upper()
+        key = f"CCTV{num}" + ("Plus" if suffix == "+" else suffix)
+        cn = CCTV_NAMES.get(key, f"CCTV-{num}{suffix}")
+        return "cctv", cn, "", key
+
+    # 中国教育台
+    m = re.search(r"CETV[-\s]*(\d+)", clean, re.I)
+    if m:
+        key = f"CETV{m.group(1)}"
+        return "cctv", CCTV_NAMES.get(key, f"中国教育电视台-{m.group(1)}"), "", key
+    if "中国教育" in clean:
+        return "cctv", clean, "", "CETV"
+
+    # 已知卫视 / 已人工校正的省级频道
+    if clean in _NAME_TO_SATELLITE_KEY:
+        key = _NAME_TO_SATELLITE_KEY[clean]
+        cn = SATELLITE_NAMES[key]
+        province = cn.replace("卫视", "").replace("电视台", "")
+        return "province", cn, province, key
+    for key, cn in PROVINCE_EXACT_NAMES.items():
+        if clean == cn:
+            province = cn.split("·")[0].replace("卫视", "")
+            return "province", cn, province, key
+
+    # 名称包含“卫视”
+    if "卫视" in clean:
+        province = clean.replace("卫视", "")
+        return "province", clean, province, "CN_" + clean
+
+    # 根据分组兜底判断省级频道
+    if "卫视" in (group or "") or "地方" in (group or ""):
+        return "province", clean, "", "CN_" + clean
+
+    return None, "", "", ""

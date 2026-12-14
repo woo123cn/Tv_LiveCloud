@@ -68,7 +68,7 @@ Linux 安装 ffprobe：`sudo apt-get install -y ffmpeg`
     },
     { "id": "province", "name": "各省频道", "channels": [] }
   ],
-  "stats": { "cctv_channels": 32, "province_channels": 49, "verified_channels": 44, "total_urls": 106 }
+  "stats": { "cctv_channels": 35, "province_channels": 69, "verified_channels": 90, "total_urls": 213 }
 }
 ```
 
