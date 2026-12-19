@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-18T03:26:06Z",
+  "version": "2026-12-19T03:20:17Z",
   "generator": "TvLiveCloud",
   "min_resolution": 720,
   "categories": [
@@ -15,9 +15,9 @@
           "resolution": "1080p",
           "verified": true,
           "urls": [
+            "http://125.42.150.191:9901/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0",
             "http://221.13.234.184:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0",
-            "http://8.138.7.223/so/tool/live/20261201111516_00001.m3u8",
-            "http://114.241.110.52:85/tsfile/live/1/1001_1.m3u8?key=txiptv"
+            "http://8.138.7.223/so/tool/live/20261201111516_00001.m3u8"
           ]
         },
         {
@@ -28,9 +28,9 @@
           "resolution": "1080p",
           "verified": true,
           "urls": [
-            "https://p2.bdstatic.com/rtmp.liveshow.lss-user.baidubce.com/live/stream_bduid_6488563992_8982723413/merged_1707497046297_88536_25144_41936.m3u8",
             "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8",
-            "http://45.192.97.170:8880/play/265868.m3u8"
+            "http://45.192.97.170:8880/play/265868.m3u8",
+            "http://8.138.7.223/so/tool/live/20261201111516_00002.m3u8"
           ]
         },
         {
@@ -41,9 +41,9 @@
           "resolution": "1080p",
           "verified": true,
           "urls": [
+            "http://125.42.150.191:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0",
             "http://221.13.234.184:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0",
-            "http://59.39.89.130:60901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0",
-            "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8"
+            "http://59.39.89.130:60901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0"
           ]
         },
         {
@@ -655,6 +655,28 @@
           ]
         },
         {
+          "id": "YichangSanxiaTravelLifeChannel",
+          "name": "宜昌·三峡旅游生活频道",
+          "province": "宜昌",
+          "logo": "https://www.tvchinese.net/uploads/tv/ycsxlysh.jpg",
+          "resolution": "1080p",
+          "verified": true,
+          "urls": [
+            "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8"
+          ]
+        },
+        {
+          "id": "YichangSanxiaGeneralChannel",
+          "name": "宜昌·三峡综合频道",
+          "province": "宜昌",
+          "logo": "https://www.tvchinese.net/uploads/tv/ycsxggpd.jpg",
+          "resolution": "1080p",
+          "verified": true,
+          "urls": [
+            "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8"
+          ]
+        },
+        {
           "id": "ShandongTVSportsChannel",
           "name": "山东·电视台体育频道",
           "province": "山东",
@@ -721,9 +743,9 @@
           "resolution": "1080p",
           "verified": true,
           "urls": [
-            "http://222.89.19.39:808/hls/56/index.m3u8",
             "http://119.39.9.8:9901/tsfile/live/0118_1.m3u8",
-            "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sxwshd"
+            "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sxwshd",
+            "http://192.151.150.154/live/sxwshd.m3u8"
           ]
         },
         {
@@ -779,7 +801,7 @@
           "province": "延边",
           "logo": "https://gitee.com/mytv-android/myTVlogo/raw/main/img/延边卫视.png",
           "resolution": "1080p",
-          "verified": false,
+          "verified": true,
           "urls": [
             "http://srs.iyb983.cn/video/CYS/index.m3u8",
             "https://srs.iyb983.cn/video/CYS/index.m3u8",
@@ -807,7 +829,7 @@
           "urls": [
             "http://120.70.60.179:9901/tsfile/live/1006_1.m3u8?authid=0&key=txiptv&playlive=1",
             "http://218.84.35.38:3000/m3u8/live/tctv-2/index.m3u8",
-            "https://st-video.xjmty.com/fs/livedit/e55abfa37af26e19/8ce9971c2177b3dd.m3u8"
+            "http://120.70.60.179:9901/tsfile/live/1006_1.m3u8?key=txiptv&playlive=1&authid=0"
           ]
         },
         {
@@ -1052,17 +1074,6 @@
           ]
         },
         {
-          "id": "JingmenComprehensiveNewsChannel",
-          "name": "荆门·综合新闻频道",
-          "province": "荆门",
-          "logo": "https://www.tvchinese.net/uploads/tv/jmsxwpd.jpg",
-          "resolution": "1080p",
-          "verified": true,
-          "urls": [
-            "https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036"
-          ]
-        },
-        {
           "id": "XizangTVTibetan",
           "name": "西藏·藏语频道",
           "province": "西藏",
@@ -1196,8 +1207,8 @@
           "verified": true,
           "urls": [
             "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HEILONGJIANG-HQ/G_HEILONGJIANG-HQ.m3u8",
-            "http://38.75.136.137:98/gslb/dsdqpub/hljwshd.m3u8?auth=testpub",
-            "http://222.89.19.39:808/hls/36/index.m3u8"
+            "http://58.56.162.102:4466/newlive/live/hls/27/live.m3u8",
+            "http://38.75.136.137:98/gslb/dsdqpub/hljwshd.m3u8?auth=testpub"
           ]
         }
       ]
@@ -1206,8 +1217,8 @@
   "stats": {
     "source_lists": 4,
     "cctv_channels": 35,
-    "province_channels": 63,
-    "verified_channels": 85,
-    "total_urls": 207
+    "province_channels": 64,
+    "verified_channels": 87,
+    "total_urls": 208
   }
 }
